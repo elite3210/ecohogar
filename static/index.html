@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Control del consumo de agua y electricidad en el hogar">
+<title>EcoHogar · Consumo de agua y luz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5e57'/><path d='M18 4 8 18h7l-1 10 10-14h-7z' fill='%23ffd166'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <a class="marca" href="#/">EcoHogar</a>
+  <nav id="menu" aria-label="Principal"></nav>
+  <a id="campana" href="#/alertas" aria-label="Alertas" title="Alertas" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7 8h10M7 12h6"/></svg>
+    <span class="globo" aria-hidden="true" hidden></span>
+  </a>
+  <div id="usuario" hidden>
+    <button id="perfil" type="button" aria-expanded="false" aria-controls="opciones">
+      <span class="datos"><span id="u-nombre"></span><span id="u-rol"></span></span>
+      <svg class="avatar" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e3e6e8"/><circle cx="20" cy="15.5" r="7" fill="#6b7478"/><path d="M7.5 33.5c2-6.5 6.8-9.5 12.5-9.5s10.5 3 12.5 9.5A19.9 19.9 0 0 1 20 40a19.9 19.9 0 0 1-12.5-6.5z" fill="#6b7478"/></svg>
+    </button>
+    <div id="opciones" hidden>
+      <p><strong id="u-completo"></strong><span id="u-correo"></span></p>
+      <ul>
+        <li><button id="salir" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h4a2 2 0 0 1 2 2v14M3 20h3M13 20h8M10 12v.01M13 4.56v15.16a1 1 0 0 1-1.24.97L6 19.25V5.56a2 2 0 0 1 1.52-1.94l4-1A1.2 1.2 0 0 1 13 4.56z"/></svg>Salir</button></li>
+      </ul>
+    </div>
+  </div>
+  <button id="btn-menu" type="button" aria-expanded="false" aria-controls="menu" hidden>Menú</button>
+</header>
+<div id="cargando" role="status" aria-live="polite" hidden>Cargando…</div>
+<main id="contenido" tabindex="-1"></main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<footer>Proyecto académico · Taller de Proyectos 2 · Grupo E · Universidad Continental</footer>
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
