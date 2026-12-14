@@ -339,10 +339,10 @@ async function vistaCosto(periodo = "") {
   <section class="tarjeta"><h2>Configurar tarifa</h2><form id="f"><div class="fila">${selServicio()}
   ${campo("vigencia_desde", "Vigente desde", "date", `value="${hoy()}"`)}${campo("valor_unitario", "Precio por unidad (S/)", "text", 'inputmode="decimal"')}
   ${campo("cargo_fijo", "Cargos fijos del mes (S/)", "text", 'inputmode="decimal" value="0"')}${campo("igv", "IGV (%)", "text", 'inputmode="decimal" value="18"')}
-  ${campo("cargo_unitario_sin_igv", "Cargo por unidad sin IGV (S/)", "text", 'inputmode="decimal" value="0"')}</div>
+  ${campo("cargo_unitario_sin_igv", "Otros cargos sin IGV por unidad (S/, normalmente 0)", "text", 'inputmode="decimal" value="0"')}</div>
   <button class="btn" type="submit">Guardar tarifa</button></form></section>
-  <section class="tarjeta"><h2>Tarifas registradas</h2>${tabla(["Servicio", "Vigente desde", "Precio", "Cargos fijos", "IGV"],
-    t.map(x => [NOMBRE[x.servicio], dia(x.vigencia_desde), "S/ " + x.valor_unitario.toFixed(4), soles(x.cargo_fijo), x.igv + " %"]), "No hay tarifas configuradas.")}</section>`;
+  <section class="tarjeta"><h2>Tarifas registradas</h2>${tabla(["Servicio", "Vigente desde", "Precio", "Cargos fijos", "IGV", "Otros sin IGV por unidad"],
+    t.map(x => [NOMBRE[x.servicio], dia(x.vigencia_desde), "S/ " + x.valor_unitario.toFixed(4), soles(x.cargo_fijo), x.igv + " %", "S/ " + x.cargo_unitario_sin_igv.toFixed(4)]), "No hay tarifas configuradas.")}</section>`;
   if ($("#per")) $("#per").onchange = e => location.hash = "#/costo/" + e.target.value;
   alEnviar($("#f"), async d => {
     for (const k in d) d[k] = d[k].replace(",", ".");
